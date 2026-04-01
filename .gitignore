@@ -32,7 +32,10 @@ processor
 # Build directories
 /build/
 /dist/
-/target/        
+/target/       
+
+# Submitted project Directory 
+/Projet_Nkwankam_Yoschoa/
 
 
 # Zip files
