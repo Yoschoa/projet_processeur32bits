@@ -2,12 +2,11 @@
 # VS Code
 # ==========================================
 .vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
 *.code-workspace
-
+# ==========================================
+# CLion
+# ==========================================
+.idea/*
 
 # ==========================================
 # Terminal Editors & Linux Temp Files
@@ -22,8 +21,23 @@
 # Cross-Compilation / Embedded Outputs
 # ==========================================
 # Final executables and binaries
+processor
 *.out
+*.o
 *.exe
 *.elf
 *.bin
 *.hex
+
+# Build directories
+/build/
+/dist/
+/target/        
+
+
+# Zip files
+*.gz
+*.tar.xz 
+
+
+

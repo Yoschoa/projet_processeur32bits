@@ -123,7 +123,7 @@ void extractTokens(char *opName, char *operandString, int instrTokens[MAX_NUM_TO
 
                     for (int h = 0; h <= MAX_LABELS; h++){
                         if (strcmp(op1, labelTable[h].name) == 0){
-                            instrTokens[IMM_FLAG_INDEX] = 0;
+                            instrTokens[IMM_FLAG_INDEX] = 1;
                             instrTokens[SRC_REG_INDEX1] = labelTable[h].lineNum;
                             break;
                         }
@@ -171,8 +171,22 @@ void extractTokens(char *opName, char *operandString, int instrTokens[MAX_NUM_TO
 
                     break; 
                 case FORMAT_S:
+
                     instrTokens[OPCODE_INDEX] = opCode;
-                    instrTokens[SRC_REG_INDEX1] = atoi(&op1[1]);
+                    if (isdigit(op1[0]) || op1[0] == '-'){
+                        instrTokens[IMM_FLAG_INDEX] = 1;
+                        instrTokens[SRC_REG_INDEX1] = atoi(op1);
+                    }
+                    else if (op1[0] == '#'){
+                        instrTokens[IMM_FLAG_INDEX] = 1;
+                        instrTokens[SRC_REG_INDEX1] = atoi(&op1[1]);
+                    }
+                    else {
+                        fprintf(stderr, "Error: Invalid operand for FORMAT_S instruction '%s'.\n", opName);
+                        exit(EXIT_FAILURE);
+                    }
+                    break;
+                    
                 case FORMAT_H:
                     instrTokens[OPCODE_INDEX] = opCode;
                     break;
