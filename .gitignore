@@ -7,7 +7,10 @@
 !.vscode/launch.json
 !.vscode/extensions.json
 *.code-workspace
-
+# ==========================================
+# CLion
+# ==========================================
+.idea/*
 
 # ==========================================
 # Terminal Editors & Linux Temp Files
@@ -23,7 +26,18 @@
 # ==========================================
 # Final executables and binaries
 *.out
+*.o
 *.exe
 *.elf
 *.bin
 *.hex
+
+# Build directories
+/build/
+/dist/
+/target/        
+
+
+# Zip files
+*.gz
+*.tar.xz 
